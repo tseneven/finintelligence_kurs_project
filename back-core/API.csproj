@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.20" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.19">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.19" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.19" />
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.77.1" />
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.14.0" />
+    <PackageReference Include="Npgsql" Version="8.0.8" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.8" />
+    <PackageReference Include="Scrutor" Version="7.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Tests\**\*.cs" />
+    <Content Remove="Tests/**" />
+    <None Remove="Tests/**" />
+    <!-- Legacy storage is kept on disk but detached from the active application. -->
+    <Compile Remove="Infrastructure/Entities/AccountBalance.cs" />
+    <Compile Remove="Infrastructure/Entities/AccountSyncState.cs" />
+    <Compile Remove="Infrastructure/Entities/BrokerageAccount.cs" />
+    <Compile Remove="Infrastructure/Entities/BrokerOperation.cs" />
+    <Compile Remove="Infrastructure/Entities/Instrument.cs" />
+    <Compile Remove="Infrastructure/Entities/InstrumentCandle.cs" />
+    <Compile Remove="Infrastructure/Entities/InstrumentPayout.cs" />
+    <Compile Remove="Infrastructure/Entities/InstrumentQuote.cs" />
+    <Compile Remove="Infrastructure/Entities/PortfolioPosition.cs" />
+    <Compile Remove="Infrastructure/Entities/PortfolioSnapshot.cs" />
+    <Compile Remove="Application/Services/Instruments/InstrumentCatalog.cs" />
+
+    <Folder Include="Migrations\" />
+    <Folder Include="Tests\" />
+  </ItemGroup>
+
+</Project>

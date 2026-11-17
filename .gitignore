@@ -1,0 +1,16 @@
+.env
+.env.*
+docker/env.sh
+/.local/
+/.run/
+/back-core/.run/
+/back-core/Properties/launchSettings.json
+/.impeccable/review/
+.tmp
+
+/docs/
+**/Tests/
+**/test/
+**/tests/
+**/Migrations/
+**/SecretMigrations/
