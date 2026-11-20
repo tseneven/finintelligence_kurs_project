@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: atlas
       POSTGRES_USER: root
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD first}"
+      POSTGRES_PASSWORD: testPassForDemo
     ports:
       - "127.0.0.1:15432:5432"
     volumes:
@@ -15,5 +15,19 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+  flutter-web:
+    build:
+      context: front/.
+      dockerfile: Dockerfile
+    ports:
+      - "8083:80"
+    restart: unless-stopped
+  back-core:
+    build: 
+      context: back-core/.
+      dockerfile: Dockerfile
+    ports:
+      - "8080:80"
+    restart: unless-stopped
 volumes:
   postgres_data:

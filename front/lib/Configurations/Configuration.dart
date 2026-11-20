@@ -3,7 +3,7 @@ import 'package:dio/browser.dart';
 
 class Configuration {
   static DataSource productionSource = DataSource("127.0.0.1", "5163");
-  static DataSource localSource = DataSource("127.0.0.1", "5163");
+  static DataSource localSource = DataSource("127.0.0.1", "8080");
   static String get baseUrl {
     const configuredUrl = String.fromEnvironment('API_BASE_URL');
     return configuredUrl.isEmpty ? localSource.baseUrl : configuredUrl;
