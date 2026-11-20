@@ -26,18 +26,6 @@
     <Compile Remove="Tests\**\*.cs" />
     <Content Remove="Tests/**" />
     <None Remove="Tests/**" />
-    <!-- Legacy storage is kept on disk but detached from the active application. -->
-    <Compile Remove="Infrastructure/Entities/AccountBalance.cs" />
-    <Compile Remove="Infrastructure/Entities/AccountSyncState.cs" />
-    <Compile Remove="Infrastructure/Entities/BrokerageAccount.cs" />
-    <Compile Remove="Infrastructure/Entities/BrokerOperation.cs" />
-    <Compile Remove="Infrastructure/Entities/Instrument.cs" />
-    <Compile Remove="Infrastructure/Entities/InstrumentCandle.cs" />
-    <Compile Remove="Infrastructure/Entities/InstrumentPayout.cs" />
-    <Compile Remove="Infrastructure/Entities/InstrumentQuote.cs" />
-    <Compile Remove="Infrastructure/Entities/PortfolioPosition.cs" />
-    <Compile Remove="Infrastructure/Entities/PortfolioSnapshot.cs" />
-    <Compile Remove="Application/Services/Instruments/InstrumentCatalog.cs" />
 
     <Folder Include="Migrations\" />
     <Folder Include="Tests\" />
