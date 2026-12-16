@@ -5,3 +5,4 @@ obj
 API.sln.DotSettings.user
 /back-core/tbank.tokens.json
 /back-core/Folder.DotSettings.user
+/Infrastructure/Migration/Versions/
