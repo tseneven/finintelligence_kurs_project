@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using System.Text.Json;
-using API.Application.DTO.TInvest;
-using API.Application.Services.TBankIntegration;
+using API.Web.Contracts.Portfolio;
+using API.Application.Portfolio;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

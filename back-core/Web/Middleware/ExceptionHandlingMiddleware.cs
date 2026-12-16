@@ -1,4 +1,4 @@
-﻿using API.Infrastructure.Helpers;
+﻿using API.Infrastructure.Logging;
 
 namespace API.Web.Middleware;
 

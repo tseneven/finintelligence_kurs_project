@@ -31,7 +31,6 @@
     <Compile Remove="Tests\**\*.cs" />
     <Content Remove="Tests/**" />
     <None Remove="Tests/**" />
-    <Folder Include="Infrastructure\Migrations\Versions\" />
   </ItemGroup>
 
 </Project>

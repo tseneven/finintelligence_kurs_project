@@ -1,10 +1,11 @@
-﻿using API.Infrastructure.Helpers;
+﻿using API.Infrastructure.Logging;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using API.Application.DTO.Auth;
-using API.Application.Services.Auth;
+using API.Application.Auth.Models;
+using API.Application.Auth;
+using API.Web.Contracts.Auth;
 
 namespace API.Web.Controllers;
 
@@ -17,7 +18,7 @@ public class AuthController(AuthService authService, RefreshTokenService refresh
     {
         try
         {
-            var token = await authService.LoginAsync(loginReq);
+            var token = await authService.LoginAsync(loginReq.Email, loginReq.Password);
 
             switch (token.LoginResult)
             {
@@ -79,7 +80,7 @@ public class AuthController(AuthService authService, RefreshTokenService refresh
     {
         try
         {
-            var result = await authService.Register(registerDto);
+            var result = await authService.Register(registerDto.Email, registerDto.Password);
             switch (result)
             {
                 case RegisterResult.AlreadyExists:

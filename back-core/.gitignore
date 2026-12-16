@@ -4,5 +4,5 @@ obj
 .idea
 API.sln.DotSettings.user
 /back-core/Folder.DotSettings.user
-/Infrastructure/Migrations/Versions/
+/Infrastructure/Persistence/Migrations/
 
