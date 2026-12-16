@@ -37,7 +37,8 @@ public class TBankController(TInvestService investService) : ControllerBase
 
     [Authorize]
     [HttpPost("save-account")]
-    public async Task<IActionResult> SaveAccounts([FromBody] SaveTInvestAccountsRequest request)
+    public async Task<IActionResult> SaveAccounts(
+        [FromBody] SaveTInvestAccountsRequest request)
     {
         try
         {

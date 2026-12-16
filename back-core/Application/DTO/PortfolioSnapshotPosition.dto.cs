@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using API.Infrastructure.Entities;
 
 namespace API.Application.DTO;
 
@@ -8,7 +9,7 @@ public class PortfolioSnapshotPositionDto
     [JsonPropertyName("brokerInstrumentUid")] public required string BrokerInstrumentUid { get; init; }
     [JsonPropertyName("ticker")] public required string Ticker { get; init; }
     [JsonPropertyName("name")] public string? Name { get; init; }
-    [JsonPropertyName("type")] public short Type { get; init; }
+    [JsonPropertyName("type")] public PortfolioPositionType Type { get; init; }
     [JsonPropertyName("currency")] public required string Currency { get; init; }
     [JsonPropertyName("quantity")] public decimal Quantity { get; init; }
     [JsonPropertyName("averagePurchasePrice")] public decimal? AveragePurchasePrice { get; init; }

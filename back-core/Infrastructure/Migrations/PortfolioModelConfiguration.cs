@@ -55,7 +55,7 @@ internal static class PortfolioModelConfiguration
             .OnDelete(DeleteBehavior.Cascade);
 
         model.Entity<AssetPayout>()
-            .HasIndex(x => new { x.AssetInstrumentId, x.Type })
+            .HasIndex(x => new { x.AssetInstrumentId })
             .IsUnique();
 
         model.Entity<AssetCouponPeriod>()

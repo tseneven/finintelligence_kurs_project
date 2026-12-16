@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Infrastructure.Entities;
@@ -25,8 +26,30 @@ public class AssetCouponPeriod : StandardEntity
     [Column("end_date")]
     public DateOnly EndDate { get; set; }
 
-    [Column("payment_dates", TypeName = "date[]")]
-    public DateOnly[] PaymentDates { get; set; } = [];
+    [Column("payment_frequency")]
+    public CouponPaymentFrequency PaymentFrequency { get; set; }
+
+    [Column("sync_date")]
+    public DateTimeOffset SyncDate { get; set; }
 
     public AssetInstrument AssetInstrument { get; set; } = null!;
+}
+
+[JsonConverter(typeof(JsonStringEnumConverter<CouponPaymentFrequency>))]
+public enum CouponPaymentFrequency : short
+{
+    [JsonStringEnumMemberName("unknown")]
+    Unknown = 0,       // Периодичность неизвестна.
+    [JsonStringEnumMemberName("monthly")]
+    Monthly = 1,       // Раз в месяц.
+    [JsonStringEnumMemberName("quarterly")]
+    Quarterly = 2,     // Раз в квартал.
+    [JsonStringEnumMemberName("semiannual")]
+    Semiannual = 3,    // Раз в полгода.
+    [JsonStringEnumMemberName("annual")]
+    Annual = 4,        // Раз в год.
+    [JsonStringEnumMemberName("irregular")]
+    Irregular = 5,     // Нерегулярные выплаты.
+    [JsonStringEnumMemberName("every_two_months")]
+    EveryTwoMonths = 6 // Раз в два месяца.
 }

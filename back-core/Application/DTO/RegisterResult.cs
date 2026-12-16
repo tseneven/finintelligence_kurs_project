@@ -2,12 +2,13 @@ using System.Text.Json.Serialization;
 
 namespace API.Application.DTO;
 
+[JsonConverter(typeof(JsonStringEnumConverter<RegisterResult>))]
 public enum RegisterResult
 {
     [JsonStringEnumMemberName("error")]
     Error,
     [JsonStringEnumMemberName("success")]
-    Success ,
+    Success,
     [JsonStringEnumMemberName("already_exists")]
     AlreadyExists
 }

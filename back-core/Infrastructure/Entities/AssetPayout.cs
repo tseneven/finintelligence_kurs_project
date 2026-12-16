@@ -12,10 +12,7 @@ public class AssetPayout : StandardEntity
 
     [Column("asset_instrument_id")]
     public int AssetInstrumentId { get; set; }
-
-    [Column("type")]
-    public AssetPayoutType Type { get; set; }
-
+    
     [Column("amount"), Precision(28, 9)]
     public decimal Amount { get; set; }
 
@@ -28,11 +25,8 @@ public class AssetPayout : StandardEntity
     [Column("payment_date")]
     public DateOnly? PaymentDate { get; set; }
 
-    public AssetInstrument AssetInstrument { get; set; } = null!;
-}
+    [Column("sync_date")]
+    public DateTimeOffset? SyncDate { get; set; }
 
-public enum AssetPayoutType : short
-{
-    Dividend = 1,
-    Coupon = 2
+    public AssetInstrument AssetInstrument { get; set; } = null!;
 }

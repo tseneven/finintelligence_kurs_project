@@ -15,5 +15,5 @@ public class AssetInstrument : StandardEntity
     public Guid InstrumentUid { get; set; }
 
     [Column("name")]
-    public required string Name { get; set; }
+    public string? Name { get; set; }
 }

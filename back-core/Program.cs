@@ -4,6 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using API.Application.Services.Auth;
+using API.Application.Services.TBankIntegation;
 using API.Infrastructure.Migration;
 using API.Infrastructure.DependencyInjection;
 using API.Infrastructure.Services.Auth;
@@ -13,7 +14,8 @@ using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddHttpClient();
+builder.Services.AddHttpClient(TInvestHttpClient.Name, client => client.BaseAddress = TInvestHttpClient.BaseAddress)
+    .ConfigurePrimaryHttpMessageHandler(TInvestHttpClient.CreateHandler);
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {
     options.InvalidModelStateResponseFactory = context => new BadRequestObjectResult(

@@ -100,6 +100,25 @@ public class EntityStorage(ApplicationContext context) : IScopedDependency
     }
 
 
+    public Task SaveCouponPeriodsAsync(List<AssetCouponPeriod> existing, List<AssetCouponPeriod> periods)
+    {
+        var oldByDate = existing.ToDictionary(period => period.StartDate);
+        foreach (var period in periods)
+        {
+            if (oldByDate.Remove(period.StartDate, out var old))
+            {
+                period.Id = old.Id;
+                period.CreationTime = old.CreationTime;
+                context.Update(period);
+            }
+            else
+                context.Add(period);
+        }
+
+        context.RemoveRange(oldByDate.Values);
+        return Commit();
+    }
+
     private Task Commit()
     {
         var creationTime = DateTimeOffset.UtcNow;
