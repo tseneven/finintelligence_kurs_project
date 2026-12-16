@@ -1,0 +1,7 @@
+bin/
+obj/
+.idea/
+.run/
+.tmp/
+*.user
+appsettings.json

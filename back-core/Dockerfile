@@ -1,14 +1,13 @@
-FROM microsoft AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.405 AS build
 WORKDIR /src
 
-COPY ["API/API.csproj", "API/"]
-RUN dotnet restore "API/API.csproj"
+COPY API.csproj global.json ./
+RUN dotnet restore API.csproj
 
 COPY . .
-WORKDIR "/src/API"
-RUN dotnet publish "API.csproj" -c Release -o /app/publish /p:UseAppHost=false
+RUN dotnet publish API.csproj -c Release --no-restore -o /app/publish /p:UseAppHost=false
 
-FROM microsoft AS final
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16 AS final
 WORKDIR /app
 
 EXPOSE 8080
