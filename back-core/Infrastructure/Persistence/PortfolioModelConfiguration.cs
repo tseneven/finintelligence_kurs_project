@@ -16,7 +16,8 @@ internal static class PortfolioModelConfiguration
             .OnDelete(DeleteBehavior.Cascade);
 
         model.Entity<Portfolio>()
-            .HasIndex(x => new { x.UserId, x.BrokerAccountId });
+            .HasIndex(x => new { x.UserId, x.BrokerAccountId })
+            .IsUnique();
 
         model.Entity<PortfolioSnapshot>()
             .HasOne(x => x.Portfolio)

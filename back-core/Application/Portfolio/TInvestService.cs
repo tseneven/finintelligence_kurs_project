@@ -367,16 +367,29 @@ public class TInvestService(TInvestProxy proxy, EntityStorage storage) : IScoped
 
     private async Task SavePortfoliosAsync(Account[] accounts, string[] brokerAccountIds, int userId)
     {
-        await storage.CreateManyEntityAsync(brokerAccountIds
+        var selectedAccounts = brokerAccountIds
             .Distinct(StringComparer.Ordinal)
             .Select(id => GetValidatedAccount(accounts, id))
+            .ToArray();
+
+        var existingIds = await storage.Select<PortfolioEntity>()
+            .Where(portfolio => portfolio.UserId == userId)
+            .Select(portfolio => portfolio.BrokerAccountId)
+            .ToListAsync();
+        var existingAccounts = existingIds.ToHashSet(StringComparer.Ordinal);
+
+        var newPortfolios = selectedAccounts
+            .Where(account => !existingAccounts.Contains(account.Id))
             .Select(account => new PortfolioEntity
             {
                 UserId = userId,
                 Name = GetAccountName(account),
                 BrokerAccountId = account.Id
             })
-            .ToArray());
+            .ToArray();
+
+        if (newPortfolios.Length > 0)
+            await storage.CreateManyEntityAsync(newPortfolios);
     }
 
     private static Holdings MapPosition(TInvestPortfolioPosition position)
