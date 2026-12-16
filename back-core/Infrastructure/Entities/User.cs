@@ -4,11 +4,11 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace API.Infrastructure.Entities
 {
     [Table("users")]
-    public class User : IEntity
+    public class User : StandardEntity
     {
         [Key]
         [Column("user_id")]
-        public int Id { get; set; }
+        public override int Id { get; set; }
 
         [Required]
         [MaxLength(50)]

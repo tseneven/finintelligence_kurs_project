@@ -27,7 +27,11 @@ public class RefreshTokenService(EntityStorage entityStorage, JwtService jwtServ
         };
 
         await entityStorage.CreateEntityAsync(stored);
-        return new TokenPair(access, refresh);
+        return new TokenPair
+        {
+            Token = access,
+            RefreshToken = refresh
+        };
     }
 
     public async Task<TokenPair?> RotateAsync(string token)

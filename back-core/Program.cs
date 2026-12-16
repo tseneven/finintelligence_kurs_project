@@ -9,20 +9,21 @@ using API.Infrastructure.DependencyInjection;
 using API.Infrastructure.Services.Auth;
 using API.Infrastructure.Services.Auth.Guards;
 using API.Web.Middleware;
+using Microsoft.AspNetCore.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddHttpClient();
 builder.Services.AddControllers().ConfigureApiBehaviorOptions(options =>
 {
-    options.InvalidModelStateResponseFactory = _ => new Microsoft.AspNetCore.Mvc.BadRequestObjectResult(
-        new { message = "Некорректные данные запроса. Проверьте формат и значения полей." });
+    options.InvalidModelStateResponseFactory = context => new BadRequestObjectResult(
+        new ValidationProblemDetails(context.ModelState));
 });
 builder.Services.AddSingleton<JwtService>();
 builder.Services.AddHttpContextAccessor();
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
-builder.Logging.SetMinimumLevel(LogLevel.Debug);
+builder.Logging.SetMinimumLevel(LogLevel.Information);
 
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>()

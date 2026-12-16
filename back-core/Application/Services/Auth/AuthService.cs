@@ -1,10 +1,8 @@
-﻿using System.Text.Json.Serialization;
-using API.Application.DTO;
+﻿using API.Application.DTO;
 using API.Domain;
 using API.Infrastructure.DependencyInjection;
 using API.Infrastructure.Entities;
 using API.Infrastructure.Helpers;
-using API.Infrastructure.Services.Auth;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Application.Services.Auth
@@ -85,37 +83,5 @@ namespace API.Application.Services.Auth
                 return new AuthDto { LoginResult = LoginResult.Unknown };
             }
         }
-    }
-
-    public class AuthDto
-    {
-        [JsonPropertyName("user_id")] public String? UserId { get; set; }
-        [JsonPropertyName("access_token")] public string? Token { get; set; }
-
-        [JsonPropertyName("refresh_token")] public string? RefreshToken { get; set; }
-        [JsonPropertyName("result")] public LoginResult LoginResult { get; set; }
-    }
-
-    public enum RegisterResult
-    {
-        [JsonStringEnumMemberName("error")] 
-        Error,
-        [JsonStringEnumMemberName("success")] 
-        Success ,
-        [JsonStringEnumMemberName("already_exists")] 
-        AlreadyExists
-    }
-
-    [JsonConverter(typeof(JsonStringEnumConverter<LoginResult>))]
-    public enum LoginResult
-    {
-        [JsonStringEnumMemberName("unknown")] 
-        Unknown,
-        [JsonStringEnumMemberName("success")] 
-        Success,
-        [JsonStringEnumMemberName("not_found")]
-        NotFound,
-        [JsonStringEnumMemberName("invalid_password")]
-        InvalidPassword
     }
 }

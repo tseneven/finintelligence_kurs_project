@@ -8,7 +8,7 @@ public class ApplicationContextFactory : IDesignTimeDbContextFactory<Application
     public ApplicationContext CreateDbContext(string[] args)
     {
         var connection = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection")
-            ?? "Host=127.0.0.1;Port=5432;Database=atlas;Username=root";
+            ?? "Host=127.0.0.1;Port=15432;Database=atlas;Username=root";
         return new ApplicationContext(new DbContextOptionsBuilder<ApplicationContext>().UseNpgsql(connection).Options);
     }
 }

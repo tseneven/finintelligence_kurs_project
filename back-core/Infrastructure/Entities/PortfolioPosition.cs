@@ -5,14 +5,14 @@ using Microsoft.EntityFrameworkCore;
 namespace API.Infrastructure.Entities;
 
 [Table("holdings")]
-public class PortfolioPosition : IEntity
+public class PortfolioPosition : StandardEntity
 {
     [Key]
     [Column("id")]
-    public int Id { get; set; }
+    public override int Id { get; set; }
 
-    [Column("portfolio_id")]
-    public int PortfolioId { get; set; }
+    [Column("snapshot_id")]
+    public int SnapshotId { get; set; }
 
     [Required]
     [Column("broker_instrument_uid")]
@@ -22,9 +22,8 @@ public class PortfolioPosition : IEntity
     [Column("ticker")]
     public required string Ticker { get; set; }
 
-    [Required]
     [Column("name")]
-    public required string Name { get; set; }
+    public string? Name { get; set; }
 
     [Column("type")]
     public short Type { get; set; }
@@ -42,6 +41,18 @@ public class PortfolioPosition : IEntity
     [Column("average_purchase_price")]
     public decimal? AveragePurchasePrice { get; set; }
 
-    public Portfolio Portfolio { get; set; } = null!;
-    public ICollection<Operation> Operations { get; set; } = [];
+    public PortfolioSnapshot Snapshot { get; set; } = null!;
 }
+
+public enum PortfolioPositionType : short
+{
+    Unknown = 0,
+    Share = 1,
+    Bond = 2,
+    Etf = 3,
+    Currency = 4,
+    Futures = 5,
+    Option = 6
+}
+
+// todo нам бы сделать словарь активов

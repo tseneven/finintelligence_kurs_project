@@ -7,6 +7,7 @@ public class ApplicationContext(DbContextOptions<ApplicationContext> options) : 
 {
     public DbSet<User> Users => Set<User>();
     public DbSet<Portfolio> Portfolios => Set<Portfolio>();
+    public DbSet<PortfolioSnapshot> PortfolioSnapshots => Set<PortfolioSnapshot>();
     public DbSet<PortfolioPosition> PortfolioPosition => Set<PortfolioPosition>();
     public DbSet<Operation> Operations => Set<Operation>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();

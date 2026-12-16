@@ -1,6 +1,7 @@
 ﻿using API.Infrastructure.Entities;
 using API.Infrastructure.Migration;
 using API.Infrastructure.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
 
 namespace API.Infrastructure.Helpers;
 
@@ -50,6 +51,24 @@ public class EntityStorage(ApplicationContext context) : IScopedDependency
         }
     }
 
+    public async Task<T[]> CreateManyEntityAsync<T>(T[] entities) where T : class
+    {
+        ArgumentNullException.ThrowIfNull(entities);
+
+        try
+        {
+            context.Set<T>().AddRange(entities);
+            await Commit();
+
+            return entities;
+        }
+        catch (Exception exception)
+        {
+            Logger.Error($"Ошибка при сохранении сущностей {typeof(T).Name} в PostgreSQL", exception);
+            throw;
+        }
+    }
+
     public async Task UpdateAsync<T>(T entity)
         where T : class
     {
@@ -81,5 +100,15 @@ public class EntityStorage(ApplicationContext context) : IScopedDependency
     }
 
 
-    private Task Commit() => context.SaveChangesAsync();
+    private Task Commit()
+    {
+        var creationTime = DateTimeOffset.UtcNow;
+        var newEntities = context.ChangeTracker.Entries<IEntity>()
+            .Where(entry => entry.State == EntityState.Added && entry.Entity.CreationTime == default);
+
+        foreach (var entry in newEntities)
+            entry.Entity.CreationTime = creationTime;
+
+        return context.SaveChangesAsync();
+    }
 }

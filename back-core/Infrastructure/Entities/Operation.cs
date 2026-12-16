@@ -14,8 +14,8 @@ public class Operation
     [Column("portfolio_id")]
     public int PortfolioId { get; set; }
 
-    [Column("holding_id")]
-    public int? HoldingId { get; set; }
+    [Column("broker_instrument_uid")]
+    public string BrokerInstrumentUid { get; set; }
 
     [Required]
     [Column("broker_operation_id")]
@@ -55,5 +55,4 @@ public class Operation
     public string? CommissionCurrency { get; set; }
 
     public Portfolio Portfolio { get; set; } = null!;
-    public PortfolioPosition? Holding { get; set; }
 }
