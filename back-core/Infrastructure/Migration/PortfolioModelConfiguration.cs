@@ -32,5 +32,10 @@ internal static class PortfolioModelConfiguration
             .WithMany(x => x.Operations)
             .HasForeignKey(x => x.HoldingId)
             .OnDelete(DeleteBehavior.SetNull);
+        
+        model.Entity<RefreshToken>()
+            .HasOne(token => token.User)
+            .WithMany()
+            .HasForeignKey(token => token.UserId);
     }
 }

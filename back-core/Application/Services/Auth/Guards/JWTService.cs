@@ -18,13 +18,13 @@ public class JwtService
         _audience = configuration["Jwt:Audience"];
     }
 
-    public string GenerateToken(string userId, string username)
+    public string GenerateToken(string userId, string username, Guid tokenId)
     {
         var claims = new[]
         {
             new Claim(JwtRegisteredClaimNames.Sub, userId),
             new Claim(JwtRegisteredClaimNames.UniqueName, username),
-            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+            new Claim(JwtRegisteredClaimNames.Jti, tokenId.ToString())
         };
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_secret));

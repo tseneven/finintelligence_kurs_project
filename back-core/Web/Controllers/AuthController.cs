@@ -1,20 +1,24 @@
 ﻿using API.Application.DTO;
 using API.Infrastructure.Helpers;
 using API.Infrastructure.Services.Auth;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using API.Application.Services.Auth;
 
 namespace API.Web.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class AuthController(AuthService authService) : ControllerBase
+public class AuthController(AuthService authService, RefreshTokenService refreshTokens) : ControllerBase
 {
     [HttpPost("login")]
-    public IActionResult Login([FromBody] LoginDTO loginReq)
+    public async Task<IActionResult> Login([FromBody] LoginDTO loginReq)
     {
         try
         {
-            var token = authService.Login(loginReq);
+            var token = await authService.LoginAsync(loginReq);
 
             switch (token.LoginResult)
             {
@@ -43,12 +47,40 @@ public class AuthController(AuthService authService) : ControllerBase
         }
     }
 
+    [HttpPost("refresh")]
+    public async Task<IActionResult> Refresh([FromBody] RefreshTokenRequest request)
+    {
+        var tokens = await refreshTokens.RotateAsync(request.RefreshToken);
+        if (tokens is null)
+            return Unauthorized();
+
+        return Ok(tokens);
+    }
+
+    [Authorize]
+    [HttpPost("logout")]
+    public async Task<IActionResult> Logout([FromBody] RefreshTokenRequest request)
+    {
+        var exp = User.FindFirstValue(JwtRegisteredClaimNames.Exp);
+        if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId)
+            || !Guid.TryParse(User.FindFirstValue(JwtRegisteredClaimNames.Jti), out var jti)
+            || !long.TryParse(exp, out var seconds))
+            return Unauthorized();
+
+        var result = await refreshTokens.LogoutAsync(
+            request.RefreshToken, userId, jti, DateTimeOffset.FromUnixTimeSeconds(seconds));
+        if (!result)
+            return Unauthorized();
+
+        return NoContent();
+    }
+
     [HttpPost("register")]
-    public async Task<IActionResult> Register([FromBody] RegisterDTO registerDTO)
+    public async Task<IActionResult> Register([FromBody] RegisterDto registerDto)
     {
         try
         {
-            var result = await authService.Register(registerDTO);
+            var result = await authService.Register(registerDto);
             switch (result)
             {
                 case RegisterResult.AlreadyExists:

@@ -1,9 +1,12 @@
 using Microsoft.AspNetCore.HttpLogging;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using System.IdentityModel.Tokens.Jwt;
 using System.Text;
+using API.Application.Services.Auth;
 using API.Infrastructure.Migration;
 using API.Infrastructure.DependencyInjection;
+using API.Infrastructure.Services.Auth;
 using API.Infrastructure.Services.Auth.Guards;
 using API.Web.Middleware;
 
@@ -65,6 +68,18 @@ builder.Services.AddAuthentication("Bearer")
         };
         options.Events = new Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerEvents
         {
+            OnTokenValidated = async context =>
+            {
+                if (!Guid.TryParse(context.Principal?.FindFirst(JwtRegisteredClaimNames.Jti)?.Value, out var jti))
+                {
+                    context.Fail("Токен не валидный");
+                    return;
+                }
+
+                var service = context.HttpContext.RequestServices.GetRequiredService<RefreshTokenService>();
+                if (await service.IsAccessTokenRevokedAsync(jti))
+                    context.Fail("Токен был отозван");
+            },
             OnMessageReceived = context =>
             {
                 var token = context.Request.Headers["Authorization"].ToString();

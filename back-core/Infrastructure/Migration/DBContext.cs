@@ -9,6 +9,8 @@ public class ApplicationContext(DbContextOptions<ApplicationContext> options) : 
     public DbSet<Portfolio> Portfolios => Set<Portfolio>();
     public DbSet<PortfolioPosition> PortfolioPosition => Set<PortfolioPosition>();
     public DbSet<Operation> Operations => Set<Operation>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
+    public DbSet<RevokedToken> RevokedTokens => Set<RevokedToken>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
