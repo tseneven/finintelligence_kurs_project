@@ -14,6 +14,7 @@ public class TBankController(TInvestService investService) : ControllerBase
     [HttpPost("get-account")]
     public async Task<IActionResult> GetAccounts([FromBody] GetTInvestAccountRequest request)
     {
+        // todo нам нужно сделать ограничение по кол-ву запросов
         try
         {
             return Ok(await investService.GetAllAccountsAsync(request.Token));
