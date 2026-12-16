@@ -11,6 +11,7 @@ namespace API.Web.Controllers;
 [ApiController]
 public class TBankController(TInvestService investService) : ControllerBase
 {
+    [Authorize]
     [HttpPost("get-account")]
     public async Task<IActionResult> GetAccounts([FromBody] GetTInvestAccountRequest request)
     {
@@ -68,8 +69,8 @@ public class TBankController(TInvestService investService) : ControllerBase
         }
     }
 
-    [HttpPost("accounts/{brokerAccountId}/positions/sync")]
     [Authorize]
+    [HttpPost("accounts/{brokerAccountId}/positions/sync")]
     public async Task<IActionResult> SyncPositions(string brokerAccountId, [FromBody] GetTInvestAccountRequest request)
     {
         if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
