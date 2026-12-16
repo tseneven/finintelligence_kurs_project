@@ -1,12 +1,12 @@
 using System.Text.Json;
-using API.Application.DTO;
 using API.Application.DTO.TInvest;
+using API.Application.DTO.TInvestController;
 using API.Infrastructure.DependencyInjection;
 using API.Infrastructure.Entities;
 using API.Infrastructure.Helpers;
 using Microsoft.EntityFrameworkCore;
 
-namespace API.Application.Services.TBankIntegation;
+namespace API.Application.Services.TBankIntegration;
 
 public class TInvestService(TInvestProxy proxy, EntityStorage storage) : IScopedDependency
 {
@@ -23,7 +23,7 @@ public class TInvestService(TInvestProxy proxy, EntityStorage storage) : IScoped
         return accounts.Accounts.Select(x => new TInvestAccount
         {
             Id = x.Id,
-            Name = x.Name,
+            Name = GetAccountName(x),
             Type = x.Type,
             IsReadonly = x.AccessLevel == ReadOnlyAccess,
             IsClosed = IsClosed(x)
@@ -370,7 +370,7 @@ public class TInvestService(TInvestProxy proxy, EntityStorage storage) : IScoped
             .Select(account => new Portfolio
             {
                 UserId = userId,
-                Name = account.Name,
+                Name = GetAccountName(account),
                 BrokerAccountId = account.Id
             })
             .ToArray());
@@ -428,6 +428,9 @@ public class TInvestService(TInvestProxy proxy, EntityStorage storage) : IScoped
 
         return account;
     }
+
+    private static string GetAccountName(Account account) =>
+        string.IsNullOrWhiteSpace(account.Name) ? account.Id : account.Name;
 
     private static bool IsClosed(Account account) =>
         account.Status == ClosedStatus

@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
 using System.Text;
-using API.Application.DTO;
+using API.Application.DTO.Auth;
+using API.Application.Services.Auth.Guards;
 using API.Infrastructure.DependencyInjection;
 using API.Infrastructure.Entities;
 using API.Infrastructure.Helpers;
-using API.Infrastructure.Services.Auth.Guards;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;

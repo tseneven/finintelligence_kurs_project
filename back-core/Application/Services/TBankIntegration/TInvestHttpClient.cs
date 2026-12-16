@@ -1,6 +1,6 @@
 using System.Security.Cryptography.X509Certificates;
 
-namespace API.Application.Services.TBankIntegation;
+namespace API.Application.Services.TBankIntegration;
 
 internal static class TInvestHttpClient
 {

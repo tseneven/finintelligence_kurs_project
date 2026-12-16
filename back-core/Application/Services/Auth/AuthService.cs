@@ -1,4 +1,4 @@
-﻿using API.Application.DTO;
+﻿using API.Application.DTO.Auth;
 using API.Domain;
 using API.Infrastructure.DependencyInjection;
 using API.Infrastructure.Entities;

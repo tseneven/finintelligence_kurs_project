@@ -4,11 +4,10 @@ using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Text;
 using API.Application.Services.Auth;
-using API.Application.Services.TBankIntegation;
-using API.Infrastructure.Migration;
+using API.Application.Services.Auth.Guards;
+using API.Application.Services.TBankIntegration;
 using API.Infrastructure.DependencyInjection;
-using API.Infrastructure.Services.Auth;
-using API.Infrastructure.Services.Auth.Guards;
+using API.Infrastructure.Migrations;
 using API.Web.Middleware;
 using Microsoft.AspNetCore.Mvc;
 

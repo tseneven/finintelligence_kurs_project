@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using System.Text.Json;
 using API.Application.DTO.TInvest;
-using API.Application.Services.TBankIntegation;
+using API.Application.Services.TBankIntegration;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,7 +9,7 @@ namespace API.Web.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class TBankController(TInvestService investService) : ControllerBase
+public class TInvestController(TInvestService investService) : ControllerBase
 {
     [Authorize]
     [HttpPost("get-account")]
@@ -29,6 +29,10 @@ public class TBankController(TInvestService investService) : ControllerBase
         catch (HttpRequestException)
         {
             return Problem(statusCode: 502, detail: "Не удалось подключиться к Т-Инвестициям.");
+        }
+        catch (JsonException)
+        {
+            return Problem(statusCode: 502, detail: "Т-Инвестиции вернули некорректный список счетов.");
         }
         catch (TaskCanceledException) when (!HttpContext.RequestAborted.IsCancellationRequested)
         {
@@ -52,6 +56,10 @@ public class TBankController(TInvestService investService) : ControllerBase
         catch (TInvestAccountValidationException ex)
         {
             return Problem(statusCode: StatusCodes.Status400BadRequest, detail: ex.Message);
+        }
+        catch (JsonException)
+        {
+            return Problem(statusCode: 502, detail: "Т-Инвестиции вернули некорректные данные при подключении счёта.");
         }
         catch (HttpRequestException ex) when (ex.StatusCode.HasValue)
         {

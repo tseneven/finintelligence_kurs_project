@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace API.Application.Services.TBankIntegation;
+namespace API.Application.Services.TBankIntegration;
 
 public static class TInvestNumbers
 {

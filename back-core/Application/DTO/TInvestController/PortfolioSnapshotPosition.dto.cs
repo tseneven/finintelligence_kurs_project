@@ -1,7 +1,7 @@
 using System.Text.Json.Serialization;
 using API.Infrastructure.Entities;
 
-namespace API.Application.DTO;
+namespace API.Application.DTO.TInvestController;
 
 public class PortfolioSnapshotPositionDto
 {

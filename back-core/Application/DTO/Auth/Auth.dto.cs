@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace API.Application.DTO;
+namespace API.Application.DTO.Auth;
 
 public class AuthDto
 {

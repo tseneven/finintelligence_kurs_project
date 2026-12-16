@@ -15,7 +15,7 @@ public class Operation
     public int PortfolioId { get; set; }
 
     [Column("broker_instrument_uid")]
-    public string BrokerInstrumentUid { get; set; }
+    public string? BrokerInstrumentUid { get; set; }
 
     [Required]
     [Column("broker_operation_id")]

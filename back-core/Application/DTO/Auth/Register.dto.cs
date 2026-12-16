@@ -1,4 +1,4 @@
-﻿namespace API.Application.DTO;
+﻿namespace API.Application.DTO.Auth;
 
 public class RegisterDto
 {

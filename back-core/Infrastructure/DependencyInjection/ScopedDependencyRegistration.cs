@@ -2,13 +2,12 @@
 
 public static class ScopedDependencyRegistration
 {
-    public static IServiceCollection AddScopedDependencies(this IServiceCollection services)
+    public static void AddScopedDependencies(this IServiceCollection services)
     {
         services.Scan(scan => scan
             .FromAssemblyOf<IScopedDependency>()
             .AddClasses(classes => classes.AssignableTo<IScopedDependency>())
             .AsSelf()
             .WithScopedLifetime());
-        return services;
     }
 }

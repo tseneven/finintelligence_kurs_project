@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-namespace API.Infrastructure.Migration;
+namespace API.Infrastructure.Migrations;
 
 public class ApplicationContextFactory : IDesignTimeDbContextFactory<ApplicationContext>
 {

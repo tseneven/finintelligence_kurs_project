@@ -1,5 +1,5 @@
 using System.Text.Json.Serialization;
-using API.Application.Services.TBankIntegation;
+using API.Application.Services.TBankIntegration;
 
 namespace API.Application.DTO.TInvest;
 

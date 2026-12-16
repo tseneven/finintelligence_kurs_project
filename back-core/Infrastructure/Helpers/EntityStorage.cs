@@ -1,6 +1,6 @@
 ﻿using API.Infrastructure.Entities;
-using API.Infrastructure.Migration;
 using API.Infrastructure.DependencyInjection;
+using API.Infrastructure.Migrations;
 using Microsoft.EntityFrameworkCore;
 
 namespace API.Infrastructure.Helpers;

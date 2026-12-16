@@ -3,7 +3,7 @@ using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
 
-namespace API.Infrastructure.Services.Auth.Guards;
+namespace API.Application.Services.Auth.Guards;
 
 public class JwtService
 {

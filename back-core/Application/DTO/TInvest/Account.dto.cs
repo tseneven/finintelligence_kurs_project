@@ -5,16 +5,16 @@ namespace API.Application.DTO.TInvest;
 public class Account
 {
     // ID брокерского счёта.
-    [JsonPropertyName("id")] public string Id { get; set; }
+    [JsonPropertyName("id")] public required string Id { get; set; }
 
     // Тип счёта.
-    [JsonPropertyName("type")] public string Type { get; set; }
+    [JsonPropertyName("type")] public required string Type { get; set; }
 
     // Название счёта.
-    [JsonPropertyName("name")] public string Name { get; set; }
+    [JsonPropertyName("name")] public string? Name { get; set; }
 
     // Статус счёта.
-    [JsonPropertyName("status")] public string Status { get; set; }
+    [JsonPropertyName("status")] public string? Status { get; set; }
 
     // Дата открытия.
     [JsonPropertyName("openedDate")] public DateTime OpenedDate { get; set; }
@@ -23,5 +23,5 @@ public class Account
     [JsonPropertyName("closedDate")] public DateTimeOffset? ClosedDate { get; set; }
 
     // Уровень доступа к счёту.
-    [JsonPropertyName("accessLevel")] public string AccessLevel { get; set; }
+    [JsonPropertyName("accessLevel")] public string? AccessLevel { get; set; }
 }

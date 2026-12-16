@@ -13,17 +13,17 @@ namespace API.Infrastructure.Entities
         [Required]
         [MaxLength(50)]
         [Column("email")]
-        public string Email { get; set; }
+        public required string Email { get; set; }
 
         [Required]
         [MaxLength(100)]
         [Column("hash_password")]
-        public string HashPassword { get; set; }
+        public required string HashPassword { get; set; }
 
         [Required]
         [MaxLength(100)]
         [Column("salt")]
-        public string Salt { get; set; }
+        public required string Salt { get; set; }
         
         public ICollection<Portfolio> Portfolios { get; set; } = [];
     }

@@ -1,7 +1,7 @@
 using API.Infrastructure.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace API.Infrastructure.Migration;
+namespace API.Infrastructure.Migrations;
 
 public class ApplicationContext(DbContextOptions<ApplicationContext> options) : DbContext(options)
 {

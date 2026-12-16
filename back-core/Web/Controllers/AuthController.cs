@@ -1,10 +1,9 @@
-﻿using API.Application.DTO;
-using API.Infrastructure.Helpers;
-using API.Infrastructure.Services.Auth;
+﻿using API.Infrastructure.Helpers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using API.Application.DTO.Auth;
 using API.Application.Services.Auth;
 
 namespace API.Web.Controllers;
