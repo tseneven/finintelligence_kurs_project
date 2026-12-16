@@ -12,6 +12,9 @@ public class ApplicationContext(DbContextOptions<ApplicationContext> options) : 
     public DbSet<Operation> Operations => Set<Operation>();
     public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     public DbSet<RevokedToken> RevokedTokens => Set<RevokedToken>();
+    public DbSet<AssetInstrument> AssetInstruments => Set<AssetInstrument>();
+    public DbSet<AssetPayout> AssetPayouts => Set<AssetPayout>();
+    public DbSet<AssetCouponPeriod> AssetCouponPeriods => Set<AssetCouponPeriod>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

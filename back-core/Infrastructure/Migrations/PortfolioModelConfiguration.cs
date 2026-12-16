@@ -44,5 +44,32 @@ internal static class PortfolioModelConfiguration
             .HasOne(token => token.User)
             .WithMany()
             .HasForeignKey(token => token.UserId);
+
+        model.Entity<AssetInstrument>().HasIndex(x => x.InstrumentUid).IsUnique();
+        model.Entity<AssetInstrument>().HasIndex(x => x.Figi).IsUnique();
+
+        model.Entity<AssetPayout>()
+            .HasOne(x => x.AssetInstrument)
+            .WithMany()
+            .HasForeignKey(x => x.AssetInstrumentId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        model.Entity<AssetPayout>()
+            .HasIndex(x => new { x.AssetInstrumentId, x.Type })
+            .IsUnique();
+
+        model.Entity<AssetCouponPeriod>()
+            .HasOne(x => x.AssetInstrument)
+            .WithMany()
+            .HasForeignKey(x => x.AssetInstrumentId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        model.Entity<AssetCouponPeriod>()
+            .HasIndex(x => new { x.AssetInstrumentId, x.StartDate })
+            .IsUnique();
+
+        model.Entity<AssetCouponPeriod>()
+            .ToTable(table => table.HasCheckConstraint(
+                "ck_asset_coupon_period_dates", "start_date <= end_date"));
     }
 }

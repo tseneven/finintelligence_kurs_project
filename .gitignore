@@ -12,5 +12,4 @@ docker/env.sh
 **/Tests/
 **/test/
 **/tests/
-**/Migrations/
 **/SecretMigrations/
